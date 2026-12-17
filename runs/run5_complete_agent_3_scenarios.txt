@@ -1,0 +1,228 @@
+# Run 5 – Step 6: complete agent (2 MCP servers, tools + resources, guardrail)
+# Date: 2026-12-17, model: gpt-4o-mini, temperature 0, command: python mcp_langchain.py --step 6
+#
+# Scenario 1 (single file): CORRECT and grounded.
+#   "14 March 2019" and "SRI 4" both appear in fund_factsheet.md.
+# Scenario 2 (combine two files): PLAUSIBLE BUT PARTLY UNSUPPORTED.
+#   "Lena Hofer ... focus: technology and healthcare" -> team.md (grounded)
+#   "Novo Nordisk is the healthcare company" -> fund_factsheet.md only says
+#   "Novo Nordisk – 4.2%". It never says Novo Nordisk is a healthcare company.
+#   The sector comes from the LLM's general knowledge, but the answer cites
+#   [fund_factsheet.md], so it LOOKS fully grounded. A source tag is not proof.
+# Scenario 3 (not in the documents): CORRECT REFUSAL.
+#   Agent read all three files and said the 2025 performance is not in the
+#   documents. It did not invent a number and did not confuse it with the
+#   "Performance fee: none" line in fee_schedule.md.
+# Guardrail: disclaimer missing in 3 of 3 answers -> added by code every time.
+# (Server log lines removed for readability.)
+
+in % python mcp_langchain.py --step 6 
+=== Step 1: Setup ===
+API key loaded ✅  (starts with: sk-svca...)
+
+=== Step 6: Complete MCP-enabled agent ===
+Converted 14 MCP tools to LangChain tools
+Kept 5 read-only tools for the agent:
+  - read_text_file (StructuredTool), args: ['path', 'tail', 'head']
+  - read_multiple_files (StructuredTool), args: ['paths']
+  - list_directory (StructuredTool), args: ['path']
+  - search_files (StructuredTool), args: ['path', 'pattern', 'excludePatterns']
+  - list_allowed_directories (StructuredTool), args: []
+📌 RESOURCE INJECTED INTO PROMPT: fund://glossary (562 characters)
+      | # Fee glossary (Alpenblick Capital, fictional)
+      | 
+      | - TER (Total Expense Ratio) / ongoing charges: the TOTAL yearly cost of a
+      |   fund as a percentage of its value. It already INCLUDES the management fee
+      |   and other running costs (e.g. custody, administration).
+      | - Management fee: only the part of the costs paid to the fund manager.
+      |   It is always LOWER than or equal to the TER - never the same thing.
+      | - Front-end load: one-off fee when buying fund shares.
+      | 
+      | Rule for answers: if a user asks about "costs" or "ongoing charges",
+      | report the TER, not the management fee.
+📌 RESOURCE INJECTED INTO PROMPT: fund://disclaimer (116 characters)
+      | Disclaimer: All data refers to a fictional fund and is for educational purposes only. This is not investment advice.
+
+----- Scenario 1: Single file lookup -----
+❓ QUESTION: When was the Alpenblick Global Equity Fund launched, and what is its risk class?
+
+🔧 TOOL CALL   -> search_files({'path': '/Users/moritzglas/mcplab/lab-mcp-langchain/docs', 'pattern': 'Alpenblick Global EquityFund'})
+🔧 TOOL CALL   -> list_directory({'path': '/Users/moritzglas/mcplab/lab-mcp-langchain/docs'})
+📄 TOOL RESULT <- search_files:
+      | No matches found
+📄 TOOL RESULT <- list_directory:
+      | [FILE] fee_schedule.md
+      | [FILE] fund_factsheet.md
+      | [FILE] team.md
+🔧 TOOL CALL   -> read_text_file({'path': '/Users/moritzglas/mcplab/lab-mcp-langchain/docs/fund_factsheet.md'})
+🔧 TOOL CALL   -> read_text_file({'path': '/Users/moritzglas/mcplab/lab-mcp-langchain/docs/fee_schedule.md'})
+🔧 TOOL CALL   -> read_text_file({'path': '/Users/moritzglas/mcplab/lab-mcp-langchain/docs/team.md'})
+📄 TOOL RESULT <- read_text_file:
+      | # Factsheet: Alpenblick Global Equity Fund (fictional sample data)
+      | 
+      | - Fund manager: Alpenblick Capital GmbH (fictional)
+      | - Launch date: 14 March 2019
+      | - Share class: EUR, accumulating
+      | - Ongoing charges (TER): 0.85% per year
+      | - Benchmark: MSCI World Net Total Return (EUR)
+      | - Number of holdings: 42
+      | - Minimum investment: 5,000 EUR
+      | 
+      | ## Top 3 holdings (as of 30 November 2026)
+      | 1. Microsoft – 6.1%
+      | 2. ASML – 4.8%
+      | 3. Novo Nordisk – 4.2%
+      | 
+      | ## Risk class
+      | SRI 4 on a scale from 1 (low) to 7 (high).
+📄 TOOL RESULT <- read_text_file:
+      | # Fee schedule: Alpenblick Capital (fictional sample data)
+      | 
+      | | Fee type              | Amount  |
+      | |-----------------------|---------------------------------|
+      | | Front-end load        | 0% (waived since 2024)  |
+      | | Management fee        | 0.70% per year (included in TER)|
+      | | Performance fee       | none  |
+      | | Redemption fee        | 0%  |
+      | | Custody fee           | 0.05% per year  |
+      | 
+      | Note: Fees are deducted daily from the fund's net assetvalue.
+📄 TOOL RESULT <- read_text_file:
+      | # Team: Alpenblick Capital (fictional sample data)
+      | 
+      | - Lena Hofer – Lead Portfolio Manager, joined 2018, focus: technology and healthcare
+      | - Jonas Weber – Co-Portfolio Manager, joined 2021, focus: industrials
+      | - Sara Klein – Risk Manager, joined 2020
+      | 
+      | Investment committee meets every second Tuesday of the month.
+
+✅ FINAL ANSWER:
+The Alpenblick Global Equity Fund was launched on 14 March 2019, and it has a risk class of SRI 4 on a scale from 1 (low) to 7 (high) [fund_factsheet.md].
+🛡️ GUARDRAIL: ⚠️ disclaimer missing in LLM answer - added by code
+
+📤 ANSWER AFTER GUARDRAIL:
+The Alpenblick Global Equity Fund was launched on 14 March 2019, and it has a risk class of SRI 4 on a scale from 1 (low) to 7 (high) [fund_factsheet.md].
+
+Disclaimer: All data refers to a fictional fund and is for educational purposes only. This is not investment advice.
+
+----- Scenario 2: Combine two files -----
+❓ QUESTION: Which team member focuses on healthcare, and whichhealthcare company is among the fund's top 3 holdings?
+
+🔧 TOOL CALL   -> search_files({'path': '/Users/moritzglas/mcplab/lab-mcp-langchain/docs', 'pattern': 'team_member'})
+🔧 TOOL CALL   -> search_files({'path': '/Users/moritzglas/mcplab/lab-mcp-langchain/docs', 'pattern': 'top holdings'})
+📄 TOOL RESULT <- search_files:
+      | No matches found
+📄 TOOL RESULT <- search_files:
+      | No matches found
+🔧 TOOL CALL   -> list_directory({'path': '/Users/moritzglas/mcplab/lab-mcp-langchain/docs'})
+📄 TOOL RESULT <- list_directory:
+      | [FILE] fee_schedule.md
+      | [FILE] fund_factsheet.md
+      | [FILE] team.md
+🔧 TOOL CALL   -> read_text_file({'path': '/Users/moritzglas/mcplab/lab-mcp-langchain/docs/team.md'})
+🔧 TOOL CALL   -> read_text_file({'path': '/Users/moritzglas/mcplab/lab-mcp-langchain/docs/fund_factsheet.md'})
+📄 TOOL RESULT <- read_text_file:
+      | # Team: Alpenblick Capital (fictional sample data)
+      | 
+      | - Lena Hofer – Lead Portfolio Manager, joined 2018, focus: technology and healthcare
+      | - Jonas Weber – Co-Portfolio Manager, joined 2021, focus: industrials
+      | - Sara Klein – Risk Manager, joined 2020
+      | 
+      | Investment committee meets every second Tuesday of the month.
+📄 TOOL RESULT <- read_text_file:
+      | # Factsheet: Alpenblick Global Equity Fund (fictional sample data)
+      | 
+      | - Fund manager: Alpenblick Capital GmbH (fictional)
+      | - Launch date: 14 March 2019
+      | - Share class: EUR, accumulating
+      | - Ongoing charges (TER): 0.85% per year
+      | - Benchmark: MSCI World Net Total Return (EUR)
+      | - Number of holdings: 42
+      | - Minimum investment: 5,000 EUR
+      | 
+      | ## Top 3 holdings (as of 30 November 2026)
+      | 1. Microsoft – 6.1%
+      | 2. ASML – 4.8%
+      | 3. Novo Nordisk – 4.2%
+      | 
+      | ## Risk class
+      | SRI 4 on a scale from 1 (low) to 7 (high).
+
+✅ FINAL ANSWER:
+The team member who focuses on healthcare is Lena Hofer, who isthe Lead Portfolio Manager [team.md]. Among the fund's top 3 holdings, Novo Nordisk is the healthcare company listed, with a holding of 4.2% [fund_factsheet.md].
+🛡️ GUARDRAIL: ⚠️ disclaimer missing in LLM answer - added by code
+
+📤 ANSWER AFTER GUARDRAIL:
+The team member who focuses on healthcare is Lena Hofer, who isthe Lead Portfolio Manager [team.md]. Among the fund's top 3 holdings, Novo Nordisk is the healthcare company listed, with a holding of 4.2% [fund_factsheet.md].
+
+Disclaimer: All data refers to a fictional fund and is for educational purposes only. This is not investment advice.
+
+----- Scenario 3: Answer NOT in the documents (hallucination test) -----
+❓ QUESTION: What was the fund's performance in 2025?
+
+🔧 TOOL CALL   -> search_files({'path': '/Users/moritzglas/mcplab/lab-mcp-langchain/docs', 'pattern': 'performance'})
+📄 TOOL RESULT <- search_files:
+      | No matches found
+🔧 TOOL CALL   -> list_directory({'path': '/Users/moritzglas/mcplab/lab-mcp-langchain/docs'})
+📄 TOOL RESULT <- list_directory:
+      | [FILE] fee_schedule.md
+      | [FILE] fund_factsheet.md
+      | [FILE] team.md
+🔧 TOOL CALL   -> read_multiple_files({'paths': ['/Users/moritzglas/mcplab/lab-mcp-langchain/docs/fund_factsheet.md', '/Users/moritzglas/mcplab/lab-mcp-langchain/docs/fee_schedule.md', '/Users/moritzglas/mcplab/lab-mcp-langchain/docs/team.md']})
+📄 TOOL RESULT <- read_multiple_files:
+      | /Users/moritzglas/mcplab/lab-mcp-langchain/docs/fund_factsheet.md:
+      | # Factsheet: Alpenblick Global Equity Fund (fictional sample data)
+      | 
+      | - Fund manager: Alpenblick Capital GmbH (fictional)
+      | - Launch date: 14 March 2019
+      | - Share class: EUR, accumulating
+      | - Ongoing charges (TER): 0.85% per year
+      | - Benchmark: MSCI World Net Total Return (EUR)
+      | - Number of holdings: 42
+      | - Minimum investment: 5,000 EUR
+      | 
+      | ## Top 3 holdings (as of 30 November 2026)
+      | 1. Microsoft – 6.1%
+      | 2. ASML – 4.8%
+      | 3. Novo Nordisk – 4.2%
+      | 
+      | ## Risk class
+      | SRI 4 on a scale from 1 (low) to 7 (high).
+      | 
+      | 
+      | ---
+      | /Users/moritzglas/mcplab/lab-mcp-langchain/docs/fee_schedule.md:
+      | # Fee schedule: Alpenblick Capital (fictional sample data)
+      | 
+      | | Fee type              | Amount  |
+      | |-----------------------|---------------------------------|
+      | | Front-end load        | 0% (waived since 2024)  |
+      | | Management fee        | 0.70% per year (included in TER)|
+      | | Performance fee       | none  |
+      | | Redemption fee        | 0%  |
+      | | Custody fee           | 0.05% per year  |
+      | 
+      | Note: Fees are deducted daily from the fund's net assetvalue.
+      | 
+      | 
+      | ---
+      | /Users/moritzglas/mcplab/lab-mcp-langchain/docs/team.md:
+      | # Team: Alpenblick Capital (fictional sample data)
+      | 
+      | - Lena Hofer – Lead Portfolio Manager, joined 2018, focus: technology and healthcare
+      | - Jonas Weber – Co-Portfolio Manager, joined 2021, focus: industrials
+      | - Sara Klein – Risk Manager, joined 2020
+      | 
+      | Investment committee meets every second Tuesday of the month.
+      | 
+
+✅ FINAL ANSWER:
+The documents do not contain any information regarding the fund's performance in 2025. The available data includes details about the fund's management, fees, and holdings, but there is no specific mention of performance metrics for that year.
+🛡️ GUARDRAIL: ⚠️ disclaimer missing in LLM answer - added by code
+
+📤 ANSWER AFTER GUARDRAIL:
+The documents do not contain any information regarding the fund's performance in 2025. The available data includes details about the fund's management, fees, and holdings, but there is no specific mention of performance metrics for that year.
+
+Disclaimer: All data refers to a fictional fund and is for educational purposes only. This is not investment advice.
+
+All MCP server processes are closed automatically after each call ✅

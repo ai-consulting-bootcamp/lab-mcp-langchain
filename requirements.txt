@@ -1,0 +1,12 @@
+# Core LangChain + OpenAI chat model
+langchain
+langchain-openai
+
+# Bridge between MCP servers and LangChain tools
+langchain-mcp-adapters
+
+# Official MCP Python SDK (client + FastMCP server helpers)
+mcp
+
+# Loads the OPENAI_API_KEY from the .env file
+python-dotenv

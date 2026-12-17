@@ -1,0 +1,17 @@
+# Run 1 – FAILURE CASE (before prompt fix)
+# Date: 2026-12-17, model: gpt-4o-mini, temperature 0
+# Problem: search_files only matches FILE NAMES, not file contents.
+# The agent searched for "*Alpenblick*", found no file with that name,
+# read ZERO files and answered "Not found in the documents." -> false negative.
+# Correct answer would have been: TER 0.85% [fund_factsheet.md], Lena Hofer [team.md].
+
+=== Step 4: Create agent with MCP tools ===
+❓ QUESTION: What are the ongoing charges (TER) of the Alpenblick Global Equity Fund, and who is its lead portfolio manager?
+
+🔧 TOOL CALL   -> search_files({'path': '/Users/moritzglas/mcplab/lab-mcp-langchain/docs', 'pattern': '*Alpenblick*'})
+🔧 TOOL CALL   -> search_files({'path': '/Users/moritzglas/mcplab/lab-mcp-langchain/docs', 'pattern': '*Global Equity Fund*'})
+📄 TOOL RESULT <- search_files: No matches found
+📄 TOOL RESULT <- search_files: No matches found
+
+✅ FINAL ANSWER:
+Not found in the documents.
