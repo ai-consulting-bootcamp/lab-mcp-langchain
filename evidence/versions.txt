@@ -1,0 +1,7 @@
+langchain                 1.7.0
+langchain-core            1.9.5
+langchain-mcp-adapters    0.3.2
+langchain-openai          1.8.10
+langchain-protocol        0.0.22
+mcp                       1.30.0
+python-dotenv             1.2.4

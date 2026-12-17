@@ -1,0 +1,27 @@
+Secure MCP Filesystem Server running on stdio
+Client does not support MCP Roots, using allowed directories set from server args: [ '/Users/fra/Documents/VScode/Week_9/Lab_1/docs' ]
+Starting default (STDIO) server...
+
+======================================================================
+SERVER: filesystem
+No resources offered: Method not found
+
+======================================================================
+SERVER: everything
+Resources offered: 7
+- demo://resource/static/document/architecture.md | architecture.md
+- demo://resource/static/document/extension.md | extension.md
+- demo://resource/static/document/features.md | features.md
+- demo://resource/static/document/how-it-works.md | how-it-works.md
+- demo://resource/static/document/instructions.md | instructions.md
+Content of demo://resource/static/document/architecture.md :
+# Everything Server – Architecture
+
+**Architecture
+| [Project Structure](structure.md)
+| [Startup Process](startup.md)
+| [Server Features](features.md)
+| [Extension Points](extension.md)
+| [How It Works](how-it-works.md)**
+
+This documentation summarizes the current layout and runtime architecture of
