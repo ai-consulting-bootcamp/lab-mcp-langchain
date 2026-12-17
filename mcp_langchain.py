@@ -22,8 +22,9 @@ async def main() -> None:
     )
 
     tools = await client.get_tools()
+    resources = await client.get_resources("filesystem")  #
+    print("Loaded resources:", resources)
 
-    # Use a standard chat model such as gpt-4o-mini or another OpenAI model your key has access to
     llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
 
     agent = create_agent(
@@ -31,8 +32,8 @@ async def main() -> None:
         tools=tools,
         system_prompt=(
             "You are a helpful assistant inspecting a local lab directory. "
-            "Always use the provided filesystem tools to check actual files and contents "
-            "rather than guessing."
+            "Use the provided filesystem tools (such as listing directories, searching files, "
+            "and reading file contents) to check actual files and contents rather than guessing."
         ),
     )
 
@@ -58,4 +59,5 @@ async def main() -> None:
 
 if __name__ == "__main__":
     asyncio.run(main())
+
 
