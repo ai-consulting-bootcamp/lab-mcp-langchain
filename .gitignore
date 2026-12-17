@@ -1,0 +1,5 @@
+*.env
+*.csv
+*.env.rtf
+*.plaintext
+__pycache__/
