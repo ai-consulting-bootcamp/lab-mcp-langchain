@@ -1,0 +1,68 @@
+{
+  "question": "What is GreenSpring's planned thermal capacity, and has its reservoir temperature been confirmed by drilling?",
+  "resource_uri": "project://greenspring/note",
+  "resource_text": "FICTIONAL PROJECT — FOR COURSE TESTING ONLY\n\nProject name: GreenSpring\nLocation: Haarlem, Netherlands\nPlanned thermal capacity: 5 MW\nProject phase: Early feasibility study\n\nUncertainty: Reservoir temperature has not yet been confirmed\nby drilling.\n\nBudget: Not specified.",
+  "messages": [
+    {
+      "content": "Resource URI: project://greenspring/note\n<resource_content>\nFICTIONAL PROJECT — FOR COURSE TESTING ONLY\n\nProject name: GreenSpring\nLocation: Haarlem, Netherlands\nPlanned thermal capacity: 5 MW\nProject phase: Early feasibility study\n\nUncertainty: Reservoir temperature has not yet been confirmed\nby drilling.\n\nBudget: Not specified.\n</resource_content>\n\nQuestion: What is GreenSpring's planned thermal capacity, and has its reservoir temperature been confirmed by drilling?",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "human",
+      "name": null,
+      "id": "fd1547aa-c8df-4b86-8eb8-2128d863f679"
+    },
+    {
+      "content": "GreenSpring's planned thermal capacity is 5 MW. However, the reservoir temperature has not yet been confirmed by drilling, indicating uncertainty in that aspect of the project. You can find this information in the resource at project://greenspring/note.",
+      "additional_kwargs": {
+        "refusal": null
+      },
+      "response_metadata": {
+        "token_usage": {
+          "completion_tokens": 50,
+          "prompt_tokens": 195,
+          "total_tokens": 245,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0,
+            "text_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0,
+            "image_tokens": null,
+            "text_tokens": null
+          }
+        },
+        "model_provider": "openai",
+        "model_name": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_83f651bdc2",
+        "id": "chatcmpl-EwR29TRUNcAYVjsjDGA9WxkXomxuB",
+        "service_tier": "default",
+        "finish_reason": "stop",
+        "logprobs": null,
+        "normalized_finish_reason": "stop"
+      },
+      "type": "ai",
+      "name": null,
+      "id": "lc_run--01a2890c-d510-76c1-a5e6-22018a03def9-0",
+      "tool_calls": [],
+      "invalid_tool_calls": [],
+      "usage_metadata": {
+        "input_tokens": 195,
+        "output_tokens": 50,
+        "total_tokens": 245,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      }
+    }
+  ]
+}

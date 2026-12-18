@@ -1,0 +1,296 @@
+[
+  {
+    "question": "What is the planned thermal capacity of GreenSpring?",
+    "messages": [
+      {
+        "content": "What is the planned thermal capacity of GreenSpring?",
+        "additional_kwargs": {},
+        "response_metadata": {},
+        "type": "human",
+        "name": null,
+        "id": "42b91cec-64d6-40c9-88c1-5379ec495a25"
+      },
+      {
+        "content": "",
+        "additional_kwargs": {
+          "refusal": null
+        },
+        "response_metadata": {
+          "token_usage": {
+            "completion_tokens": 11,
+            "prompt_tokens": 105,
+            "total_tokens": 116,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0,
+              "text_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": null,
+              "cached_tokens": 0,
+              "image_tokens": null,
+              "text_tokens": null
+            }
+          },
+          "model_provider": "openai",
+          "model_name": "gpt-4o-mini-2024-07-18",
+          "system_fingerprint": "fp_0a3b8fe17e",
+          "id": "chatcmpl-EwQoRhh0qjZkegTkyfh1r3y61fFmn",
+          "service_tier": "default",
+          "finish_reason": "tool_calls",
+          "logprobs": null,
+          "normalized_finish_reason": "tool_call"
+        },
+        "type": "ai",
+        "name": null,
+        "id": "lc_run--01a288ff-dc26-7759-914d-4ddf20cc1d56-0",
+        "tool_calls": [
+          {
+            "name": "read_project_note",
+            "args": {},
+            "id": "call_UznBnLGEAFa4vJtVUWAvJq7Y",
+            "type": "tool_call"
+          }
+        ],
+        "invalid_tool_calls": [],
+        "usage_metadata": {
+          "input_tokens": 105,
+          "output_tokens": 11,
+          "total_tokens": 116,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "FICTIONAL PROJECT — FOR COURSE TESTING ONLY\n\nProject name: GreenSpring\nLocation: Haarlem, Netherlands\nPlanned thermal capacity: 5 MW\nProject phase: Early feasibility study\n\nUncertainty: Reservoir temperature has not yet been confirmed\nby drilling.\n\nBudget: Not specified.",
+            "id": "lc_dc0c342d-2c62-4be9-a31f-667fc82bd40d"
+          }
+        ],
+        "additional_kwargs": {},
+        "response_metadata": {},
+        "type": "tool",
+        "name": "read_project_note",
+        "id": "lc_c9fbdbf9-2465-4256-a23e-2e6fb0a92eab",
+        "tool_call_id": "call_UznBnLGEAFa4vJtVUWAvJq7Y",
+        "artifact": {
+          "structured_content": {
+            "result": "FICTIONAL PROJECT — FOR COURSE TESTING ONLY\n\nProject name: GreenSpring\nLocation: Haarlem, Netherlands\nPlanned thermal capacity: 5 MW\nProject phase: Early feasibility study\n\nUncertainty: Reservoir temperature has not yet been confirmed\nby drilling.\n\nBudget: Not specified."
+          }
+        },
+        "status": "success"
+      },
+      {
+        "content": "The planned thermal capacity of the GreenSpring project is 5 MW. This information is sourced from the project note.",
+        "additional_kwargs": {
+          "refusal": null
+        },
+        "response_metadata": {
+          "token_usage": {
+            "completion_tokens": 24,
+            "prompt_tokens": 183,
+            "total_tokens": 207,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0,
+              "text_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": null,
+              "cached_tokens": 0,
+              "image_tokens": null,
+              "text_tokens": null
+            }
+          },
+          "model_provider": "openai",
+          "model_name": "gpt-4o-mini-2024-07-18",
+          "system_fingerprint": "fp_0a3b8fe17e",
+          "id": "chatcmpl-EwQoSTEgC7ekswbhSksz4GymPpieJ",
+          "service_tier": "default",
+          "finish_reason": "stop",
+          "logprobs": null,
+          "normalized_finish_reason": "stop"
+        },
+        "type": "ai",
+        "name": null,
+        "id": "lc_run--01a288ff-e2ca-76d4-bb07-bc249844e446-0",
+        "tool_calls": [],
+        "invalid_tool_calls": [],
+        "usage_metadata": {
+          "input_tokens": 183,
+          "output_tokens": 24,
+          "total_tokens": 207,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "question": "What is the approved budget of GreenSpring?",
+    "messages": [
+      {
+        "content": "What is the approved budget of GreenSpring?",
+        "additional_kwargs": {},
+        "response_metadata": {},
+        "type": "human",
+        "name": null,
+        "id": "950d1e4c-1772-4ea1-8f4e-1099187ad8e6"
+      },
+      {
+        "content": "",
+        "additional_kwargs": {
+          "refusal": null
+        },
+        "response_metadata": {
+          "token_usage": {
+            "completion_tokens": 11,
+            "prompt_tokens": 104,
+            "total_tokens": 115,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0,
+              "text_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": null,
+              "cached_tokens": 0,
+              "image_tokens": null,
+              "text_tokens": null
+            }
+          },
+          "model_provider": "openai",
+          "model_name": "gpt-4o-mini-2024-07-18",
+          "system_fingerprint": "fp_0a3b8fe17e",
+          "id": "chatcmpl-EwQoT5iqsD7AYhbjSRdGVBVrR1lfN",
+          "service_tier": "default",
+          "finish_reason": "tool_calls",
+          "logprobs": null,
+          "normalized_finish_reason": "tool_call"
+        },
+        "type": "ai",
+        "name": null,
+        "id": "lc_run--01a288ff-e64a-7406-a70c-d71e1d3ef00e-0",
+        "tool_calls": [
+          {
+            "name": "read_project_note",
+            "args": {},
+            "id": "call_xs2po1t6ke9FlcvLG55CP2p9",
+            "type": "tool_call"
+          }
+        ],
+        "invalid_tool_calls": [],
+        "usage_metadata": {
+          "input_tokens": 104,
+          "output_tokens": 11,
+          "total_tokens": 115,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "FICTIONAL PROJECT — FOR COURSE TESTING ONLY\n\nProject name: GreenSpring\nLocation: Haarlem, Netherlands\nPlanned thermal capacity: 5 MW\nProject phase: Early feasibility study\n\nUncertainty: Reservoir temperature has not yet been confirmed\nby drilling.\n\nBudget: Not specified.",
+            "id": "lc_cc374f06-85ab-4c08-945a-3108a792b05e"
+          }
+        ],
+        "additional_kwargs": {},
+        "response_metadata": {},
+        "type": "tool",
+        "name": "read_project_note",
+        "id": "lc_7bde9087-d7cf-423c-a3ac-08b1d28f5608",
+        "tool_call_id": "call_xs2po1t6ke9FlcvLG55CP2p9",
+        "artifact": {
+          "structured_content": {
+            "result": "FICTIONAL PROJECT — FOR COURSE TESTING ONLY\n\nProject name: GreenSpring\nLocation: Haarlem, Netherlands\nPlanned thermal capacity: 5 MW\nProject phase: Early feasibility study\n\nUncertainty: Reservoir temperature has not yet been confirmed\nby drilling.\n\nBudget: Not specified."
+          }
+        },
+        "status": "success"
+      },
+      {
+        "content": "The approved budget for the GreenSpring project is not specified. This information is not available in the project note.",
+        "additional_kwargs": {
+          "refusal": null
+        },
+        "response_metadata": {
+          "token_usage": {
+            "completion_tokens": 23,
+            "prompt_tokens": 182,
+            "total_tokens": 205,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0,
+              "text_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": null,
+              "cached_tokens": 0,
+              "image_tokens": null,
+              "text_tokens": null
+            }
+          },
+          "model_provider": "openai",
+          "model_name": "gpt-4o-mini-2024-07-18",
+          "system_fingerprint": "fp_0a3b8fe17e",
+          "id": "chatcmpl-EwQoUP5p7Mv7nQfOF8vhZkl76TrZH",
+          "service_tier": "default",
+          "finish_reason": "stop",
+          "logprobs": null,
+          "normalized_finish_reason": "stop"
+        },
+        "type": "ai",
+        "name": null,
+        "id": "lc_run--01a288ff-e969-75e1-833a-057da91f6cd4-0",
+        "tool_calls": [],
+        "invalid_tool_calls": [],
+        "usage_metadata": {
+          "input_tokens": 182,
+          "output_tokens": 23,
+          "total_tokens": 205,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      }
+    ]
+  }
+]
