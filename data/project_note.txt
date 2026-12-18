@@ -1,0 +1,11 @@
+FICTIONAL PROJECT — FOR COURSE TESTING ONLY
+
+Project name: GreenSpring
+Location: Haarlem, Netherlands
+Planned thermal capacity: 5 MW
+Project phase: Early feasibility study
+
+Uncertainty: Reservoir temperature has not yet been confirmed
+by drilling.
+
+Budget: Not specified.

@@ -1,0 +1,65 @@
+/mnt/c/Users/alang/Documents/GitHub/COurseIronhack/IronHack_Course_Repo/lab-mcp-langchain/mcp_client.py:5: LangChainBetaWarning: `langchain.mcp` is in beta. It is actively being worked on, so the API may change.
+  from langchain.mcp import MCPAdapter
+
+
+╭──────────────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│                                                                              │
+│                         ▄▀▀ ▄▀█ █▀▀ ▀█▀ █▀▄▀█ █▀▀ █▀█                        │
+│                         █▀  █▀█ ▄▄█  █  █ ▀ █ █▄▄ █▀▀                        │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                FastMCP 4.2.10                                │
+│                            https://gofastmcp.com                             │
+│                                                                              │
+│                 🖥  Server:      GreenSpring project, 4.2.10                  │
+│                 🚀 Deploy free: https://horizon.prefect.io                   │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+
+[12/18/26 12:54:40] INFO     Starting MCP server 'GreenSpring   transport.py:295
+                             project' with transport 'stdio'                    
+
+
+╭──────────────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│                                                                              │
+│                         ▄▀▀ ▄▀█ █▀▀ ▀█▀ █▀▄▀█ █▀▀ █▀█                        │
+│                         █▀  █▀█ ▄▄█  █  █ ▀ █ █▄▄ █▀▀                        │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                FastMCP 4.2.10                                │
+│                            https://gofastmcp.com                             │
+│                                                                              │
+│                 🖥  Server:      GreenSpring project, 4.2.10                  │
+│                 🚀 Deploy free: https://horizon.prefect.io                   │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+
+[12/18/26 12:54:42] INFO     Starting MCP server 'GreenSpring   transport.py:295
+                             project' with transport 'stdio'                    
+--- LANGCHAIN TOOLS ---
+read_project_note
+
+--- TOOL RESULT ---
+[{'type': 'text', 'text': 'FICTIONAL PROJECT — FOR COURSE TESTING ONLY\n\nProject name: GreenSpring\nLocation: Haarlem, Netherlands\nPlanned thermal capacity: 5 MW\nProject phase: Early feasibility study\n\nUncertainty: Reservoir temperature has not yet been confirmed\nby drilling.\n\nBudget: Not specified.', 'id': 'lc_a02fc880-a8ad-400e-b430-472013252073'}]
+
+--- RESOURCES ---
+project://greenspring/note
+
+--- RESOURCE CONTENT ---
+FICTIONAL PROJECT — FOR COURSE TESTING ONLY
+
+Project name: GreenSpring
+Location: Haarlem, Netherlands
+Planned thermal capacity: 5 MW
+Project phase: Early feasibility study
+
+Uncertainty: Reservoir temperature has not yet been confirmed
+by drilling.
+
+Budget: Not specified.
